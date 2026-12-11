@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới thiệu bản thân - Nguyễn Thế Trung</title>
+    
+    <style>
+        :root {
+            --mau-chu-dao: #dc2626;
+            --mau-chu-dam: #991b1b;
+            --mau-chu: #1e293b;
+        }
+
+        /* 1. NỀN ĐỎ CHỦ ĐẠO CHUYỂN MÀU NHẸ LIÊN TỤC */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--mau-chu);
+            margin: 0;
+            padding: 85px 20px 40px;
+            line-height: 1.6;
+            min-height: 100vh;
+            background: linear-gradient(
+                -45deg,
+                #450a0a,  /* Đỏ sẫm */
+                #991b1b,  /* Đỏ đậm */
+                #dc2626,  /* Đỏ tươi Spider-Man */
+                #b91c1c,  /* Đỏ ruby */
+                #7f1d1d,  /* Đỏ rượu vang */
+                #ef4444   /* Đỏ sáng nhẹ */
+            );
+            background-size: 400% 400%;
+            animation: chuyenMauDo 14s ease infinite;
+            box-sizing: border-box;
+        }
+
+        @keyframes chuyenMauDo {
+            0%   { background-position: 0% 50%; }
+            25%  { background-position: 50% 100%; }
+            50%  { background-position: 100% 50%; }
+            75%  { background-position: 50% 0%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Canvas hiệu ứng tơ nhện */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;        /* Đổi từ -1 thành 9999 để phủ lên toàn bộ web */
+            pointer-events: none; /* Giữ nguyên dòng này để vẫn bấm chuột xuyên qua tơ nhện được */
+        }
+
+        /* 2. THANH MỤC LỤC CỐ ĐỊNH TRÊN CÙNG */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(69, 10, 10, 0.82);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            box-sizing: border-box;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: transparent;
+            color: rgba(255, 255, 255, 0.92);
+            border: 1px solid transparent;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-family: inherit;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .nav-btn.active {
+            background: #ffffff;
+            color: var(--mau-chu-dao);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        /* 3. BỐ CỤC 3 CỘT */
+        .page-layout {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 24px;
+            max-width: 1460px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 800px;
+            min-width: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: troiLen 0.7s ease-out;
+        }
+
+        @keyframes troiLen {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ================================================= */
+        /* WIDGET YOUTUBE MUSIC HAI BÊN                      */
+        /* ================================================= */
+        .yt-card {
+            width: 275px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 82px;
+            background: linear-gradient(180deg, rgba(32, 12, 16, 0.35) 0%, rgba(12, 6, 8, 0.45) 100%);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 22px;
+            padding: 20px;
+            color: #ffffff;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+            box-sizing: border-box;
+            animation: troiLen 0.85s ease-out;
+        }
+
+        .yt-artist {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 14px;
+        }
+
+        .yt-artist-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f87171, #dc2626);
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .yt-cover-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+            background: #64748b;
+        }
+
+        .yt-cover {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .yt-card.playing .yt-cover {
+            animation: nhipAnh 4s ease-in-out infinite;
+        }
+
+        @keyframes nhipAnh {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+
+        .yt-live-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.68);
+            backdrop-filter: blur(6px);
+            padding: 4px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #fca5a5;
+        }
+
+        .yt-title {
+            text-align: center;
+            font-size: 23px;
+            font-weight: 800;
+            margin: 0 0 4px;
+            letter-spacing: 0.3px;
+        }
+
+        .yt-now-song {
+            text-align: center;
+            font-size: 13px;
+            color: #f87171;
+            font-weight: 600;
+            margin: 0 0 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .yt-meta {
+            text-align: center;
+            font-size: 12.5px;
+            color: #94a3b8;
+            margin: 0 0 14px;
+            line-height: 1.5;
+        }
+
+        .yt-e-badge {
+            display: inline-block;
+            background: #94a3b8;
+            color: #0f172a;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 0 4px;
+            border-radius: 3px;
+            margin-right: 4px;
+            vertical-align: middle;
+        }
+
+        .yt-progress-area { margin-bottom: 16px; }
+
+        .yt-progress-bar {
+            width: 100%;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .yt-progress-fill {
+            height: 100%;
+            width: 30%;
+            background: linear-gradient(90deg, #ef4444, #ffffff);
+            border-radius: 10px;
+            transition: width 0.25s linear;
+        }
+
+        .yt-time {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 5px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .yt-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .yt-icon-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .yt-icon-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.08);
+        }
+
+        .yt-icon-btn.liked {
+            color: #f87171;
+            background: rgba(248, 113, 113, 0.2);
+        }
+
+        .yt-play-btn {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            border: none;
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.28);
+            transition: transform 0.2s ease;
+        }
+
+        .yt-play-btn:hover { transform: scale(1.08); }
+
+        .eq-bars {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 12px;
+        }
+
+        .eq-bars span {
+            width: 3px;
+            background: #f87171;
+            border-radius: 2px;
+            animation: songNhac 0.8s ease-in-out infinite;
+        }
+
+        .eq-bars span:nth-child(1) { height: 5px; animation-delay: 0s; }
+        .eq-bars span:nth-child(2) { height: 11px; animation-delay: 0.2s; }
+        .eq-bars span:nth-child(3) { height: 7px; animation-delay: 0.4s; }
+
+        .paused .eq-bars span {
+            animation-play-state: paused;
+            height: 3px !important;
+        }
+
+        @keyframes songNhac {
+            0%, 100% { height: 3px; }
+            50% { height: 12px; }
+        }
+
+        .yt-queue-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+
+        .yt-queue-header h3 { margin: 0; font-size: 15px; font-weight: 700; color: #ffffff; }
+
+        .yt-queue-header span {
+            font-size: 11px;
+            color: #fca5a5;
+            background: rgba(220, 38, 38, 0.25);
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .yt-track-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .yt-track-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .yt-track-item:hover { background: rgba(255, 255, 255, 0.08); }
+
+        .yt-track-item.active {
+            background: rgba(220, 38, 38, 0.25);
+            border: 1px solid rgba(248, 113, 113, 0.4);
+        }
+
+        .yt-track-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .yt-track-num { width: 18px; text-align: center; font-size: 12px; color: #94a3b8; flex-shrink: 0; }
+        .yt-track-info { min-width: 0; }
+
+        .yt-track-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #f8fafc;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .yt-track-item.active .yt-track-name { color: #fca5a5; }
+        .yt-track-sub { font-size: 11px; color: #94a3b8; }
+        .yt-track-dur { font-size: 11.5px; color: #94a3b8; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+
+        /* ================================================= */
+        /* PHẦN ĐẦU TRANG (ĐỔI ĐƯỢC ẢNH NỀN)                 */
+        /* ================================================= */
+        .header {
+            position: relative;
+            /* [THAY ẢNH BÌA CỐ ĐỊNH TẠI ĐÂY] Thay 'anh-bia.jpg' bằng tên ảnh bìa của bạn */
+            background-image:
+                url('1c03247f-3d32-4e3d-94d1-56583b5edfc3.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 46px 20px 38px;
+        }
+
+        /* Nút đổi ảnh bìa nhanh ở góc trên phải */
+        .change-cover-btn {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(0, 0, 0, 0.45);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+            transition: all 0.2s ease;
+        }
+
+        .change-cover-btn:hover {
+            background: rgba(0, 0, 0, 0.75);
+            transform: scale(1.04);
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top;
+            border: 4px solid white;
+            box-shadow: 0 0 24px rgba(255, 255, 255, 0.55);
+            background-color: #cbd5e1;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .avatar:hover {
+            transform: scale(1.08) rotate(2deg);
+            box-shadow: 0 0 32px rgba(255, 255, 255, 0.95);
+        }
+
+        .header h1 {
+            margin: 18px 0 12px;
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-shadow: 0 3px 12px rgba(0, 0, 0, 0.85);
+        }
+
+        .school-badge {
+            display: inline-block;
+            margin: 0;
+            padding: 7px 20px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffffff;
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 999px;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+        }
+
+        .content { padding: 30px; }
+
+        .tab-panel { display: none; animation: hienTab 0.35s ease; }
+        .tab-panel.active { display: block; }
+
+        @keyframes hienTab {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section { margin-bottom: 30px; }
+
+        .section h2 {
+            color: var(--mau-chu-dao);
+            border-bottom: 2px solid #fee2e2;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+            font-size: 21px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            background: #fef2f2;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #fecaca;
+        }
+
+        .hobbies-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .hobbies-list li {
+            background: #fef2f2;
+            color: var(--mau-chu-dao);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 500;
+            border: 1px solid #fecaca;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .hobbies-list li:hover {
+            background: var(--mau-chu-dao);
+            color: white;
+            transform: translateY(-4px);
+            box-shadow: 0 6px 15px rgba(220, 38, 38, 0.3);
+        }
+
+        .achievements-list { padding-left: 20px; }
+        .achievements-list li { margin-bottom: 8px; transition: transform 0.2s ease; }
+        .achievements-list li:hover { transform: translateX(6px); }
+
+        .hobby-intro {
+            background: #fef2f2;
+            border-left: 4px solid var(--mau-chu-dao);
+            padding: 14px 18px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 20px;
+            color: #7f1d1d;
+        }
+
+        /* Thẻ liên hệ chuyên sâu */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .contact-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 14px;
+            text-decoration: none;
+            color: var(--mau-chu);
+            transition: all 0.25s ease;
+        }
+
+        .contact-card:hover {
+            background: var(--mau-chu-dao);
+            color: #ffffff;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(220, 38, 38, 0.25);
+        }
+
+        .contact-icon { font-size: 26px; }
+        .contact-label { font-size: 12px; opacity: 0.75; }
+        .contact-value { font-size: 15px; font-weight: 700; }
+
+        .back-home-btn {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 8px 18px;
+            background: #fef2f2;
+            color: var(--mau-chu-dao);
+            border: 1px solid #fecaca;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .back-home-btn:hover { background: var(--mau-chu-dao); color: white; }
+
+        /* KHUNG LƯỚT ẢNH DỌC KIỂU ĐIỆN THOẠI */
+        .gallery-wrapper { position: relative; display: flex; align-items: center; }
+
+        .gallery {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            padding: 12px 6px 18px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: #f87171 #fef2f2;
+        }
+
+        .gallery::-webkit-scrollbar { height: 8px; }
+        .gallery::-webkit-scrollbar-track { background: #fef2f2; border-radius: 10px; }
+        .gallery::-webkit-scrollbar-thumb { background: #f87171; border-radius: 10px; }
+        .gallery::-webkit-scrollbar-thumb:hover { background: var(--mau-chu-dao); }
+
+        .gallery img {
+            flex: 0 0 190px;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 16px;
+            background-color: #e2e8f0;
+            scroll-snap-align: start;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.14);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            user-select: none;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.04) translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        .scroll-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--mau-chu-dao);
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scroll-btn:hover {
+            background: var(--mau-chu-dao);
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .scroll-btn.prev { left: 8px; }
+        .scroll-btn.next { right: 8px; }
+
+        .footer {
+            background: #fef2f2;
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #fecaca;
+            font-size: 14px;
+        }
+
+        .footer a {
+            color: var(--mau-chu-dao);
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .footer a:hover { color: var(--mau-chu-dam); text-decoration: underline; }
+
+        @media (max-width: 1220px) {
+            .page-layout { flex-direction: column; align-items: center; }
+            .container { width: 100%; order: 1; }
+            .yt-card { position: static; width: 100%; max-width: 800px; order: 2; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- THANH MỤC LỤC PHÍA TRÊN (ĐÃ THÊM MỤC LIÊN HỆ) -->
+    <nav class="navbar">
+        <button class="nav-btn active" onclick="openTab('tab-home', this)">🏠 Trang chủ</button>
+        <button class="nav-btn" onclick="openTab('tab-truyen', this)">📚 Đọc truyện</button>
+        <button class="nav-btn" onclick="openTab('tab-game', this)">💻 Chơi game</button>
+        <button class="nav-btn" onclick="openTab('tab-ve', this)">🎨 Vẽ</button>
+        <button class="nav-btn" onclick="openTab('tab-phim', this)">🍿 Xem phim</button>
+        <button class="nav-btn" onclick="openTab('tab-khac', this)">🎧 Âm nhạc & Khác</button>
+        <button class="nav-btn" onclick="openTab('tab-lienhe', this)">📞 Liên hệ</button>
+    </nav>
+
+    <!-- BỐ CỤC 3 CỘT -->
+    <div class="page-layout">
+
+        <!-- ================================================= -->
+        <!-- CỘT TRÁI: THẺ PHÁT NHẠC YOUTUBE MUSIC             -->
+        <!-- ================================================= -->
+        <aside class="yt-card playing" id="yt-player">
+            <div class="yt-artist">
+                <span class="yt-artist-dot"></span>
+                <span>Shiloh Dynasty và VNI.</span>
+            </div>
+
+            <div class="yt-cover-wrap">
+                <img src="{41DAC747-7652-493F-8890-4E57004A14F4}.png" onerror="this.src='https://placehold.co/400x400/7f1d1d/ffffff?text=Insomnia'" alt="Bìa album Insomnia" class="yt-cover">
+                <div class="yt-live-badge" id="yt-status-badge">
+                    <div class="eq-bars"><span></span><span></span><span></span></div>
+                    <span id="yt-status-text">Đang phát</span>
+                </div>
+            </div>
+
+            <h3 class="yt-title">Insomnia</h3>
+            <p class="yt-now-song" id="yt-current-song">1. Losing Interest</p>
+            <p class="yt-meta">
+                <span class="yt-e-badge">E</span>Đĩa nhạc • 2026<br>
+                10 bài hát • 23 phút
+            </p>
+
+            <div class="yt-progress-area">
+                <div class="yt-progress-bar" onclick="seekTrack(event)">
+                    <div class="yt-progress-fill" id="yt-progress-fill"></div>
+                </div>
+                <div class="yt-time">
+                    <span id="yt-cur-time">0:00</span>
+                    <span id="yt-tot-time">2:18</span>
+                </div>
+            </div>
+
+            <div class="yt-controls">
+                <button class="yt-icon-btn liked" onclick="this.classList.toggle('liked')" title="Đã lưu">✓</button>
+                <button class="yt-icon-btn" onclick="prevTrack()" title="Bài trước">⏮</button>
+                <button class="yt-play-btn" id="yt-play-btn" onclick="togglePlay()" title="Phát / Tạm dừng">❚❚</button>
+                <button class="yt-icon-btn" onclick="nextTrack()" title="Bài tiếp theo">⏭</button>
+                <button class="yt-icon-btn" onclick="this.classList.toggle('liked')" title="Lưu playlist">🔖</button>
+            </div>
+        </aside>
+
+        <!-- ================================================= -->
+        <!-- CỘT GIỮA: TRANG GIỚI THIỆU BẢN THÂN               -->
+        <!-- ================================================= -->
+        <div class="container">
+            <div class="header" id="profile-header">
+                <!-- Nút chọn ảnh bìa nhanh từ máy tính -->
+                
+
+                <img src="76b10b24-b2e9-4af2-b134-d1fbef62f7ad.jpg" alt="Ảnh đại diện" class="avatar">
+                <h1>Nguyễn Thế Trung</h1>
+                <p class="school-badge">Học sinh lớp 12I trường THPT chuyên Bình Long</p>
+            </div>
+
+            <div class="content">
+                <!-- TAB 1: TRANG CHỦ -->
+                <div id="tab-home" class="tab-panel active">
+                    <div class="section">
+                        <h2>👤 Thông tin cơ bản</h2>
+                        <div class="info-grid">
+                            <div><strong>Tuổi:</strong> 17</div>
+                            <div><strong>Ngày sinh:</strong> 08/01/2009</div>
+                            <div><strong>Quê quán:</strong> Nghệ An</div>
+                        </div>
+                        <p style="margin-top: 15px;">
+                            Thật ra con nhện bên 1610 chạy qua cắn tôi nên tối nào tôi cũng du dây qua New York.
+                        </p>
+                    </div>
+
+                    <div class="section">
+                        <h2>🎯 Sở thích (Bấm để xem chuyên sâu)</h2>
+                        <ul class="hobbies-list">
+                            <li onclick="openTabById('tab-truyen')">📚 Đọc truyện</li>
+                            <li onclick="openTabById('tab-game')">💻 Chơi game</li>
+                            <li onclick="openTabById('tab-ve')">🎨 Vẽ</li>
+                            <li onclick="openTabById('tab-phim')">🍿 Xem phim</li>
+                            <li onclick="openTabById('tab-khac')">🎧 Nghe nhạc</li>
+                            <li onclick="openTabById('tab-khac')">🎮 Kể chuyện cười</li>
+                            <li onclick="openTabById('tab-khac')">📸 Chụp ảnh</li>
+                            <li onclick="openTabById('tab-khac')">🛹 Trượt ván</li>
+                        </ul>
+                    </div>
+
+                    <div class="section">
+                        <h2>🏆 Thành tích nổi bật</h2>
+                        <ul class="achievements-list">
+                            <li><strong>2026:</strong> Elo 1500+ Pokemon Showdown</li>
+                            <li><strong>2026:</strong> Đạt chứng chỉ Tiếng Anh IELTS 6.5.</li>
+                            <li><strong>2016:</strong> Vở sạch chữ đẹp hạng 3 (tổng cộng 3 lớp thi)</li>
+                            <li><strong>2022:</strong> Lập trình ra bản demo game Knight Adventure</li>
+                        </ul>
+                    </div>
+
+                    <div class="section">
+                        <h2>📸 Góc hình ảnh tổng hợp</h2>
+                        <div class="gallery-wrapper">
+                            <button class="scroll-btn prev" onclick="scrollGallery(this, -1)">❮</button>
+                            <div class="gallery">
+                                <img src="images (1).jpg" alt="Hình ảnh 1">
+                                <img src="images (3).jpg" alt="Hình ảnh 2">
+                                <img src="images.jpg" alt="Hình ảnh 3">
+                                <img src="{8E1D471D-9F86-4562-9128-150C39E8C7F5}.png" alt="Hình ảnh 4">
+                                <img src="thuongnguyendo.jpg" alt="Hình ảnh 5">
+                                <img src="inter.jpg" alt="Hình ảnh 6">
+                            </div>
+                            <button class="scroll-btn next" onclick="scrollGallery(this, 1)">❯</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: ĐỌC TRUYỆN -->
+                <div id="tab-truyen" class="tab-panel">
+                    <div class="section">
+                        <h2>📚 Góc Đọc Truyện</h2>
+                        <div class="hobby-intro">
+                            Đây là danh sách những bộ truyện, tiểu thuyết và manhua/manga mà mình tâm đắc nhất. Tôi thích Fantasy và Science Fiction vô cùng tận.
+                        </div>
+                        <div class="gallery-wrapper">
+                            <button class="scroll-btn prev" onclick="scrollGallery(this, -1)">❮</button>
+                            <div class="gallery">
+                                <img src="images (3).jpg" alt="Truyện 1">
+                                <img src="ac8dd248-a4d0-4d62-acff-dbf6ef4f61d1.jpg" alt="Truyện 2">
+                                <img src="images (5).jpg" alt="Truyện 3">
+                                <img src="images.jpg" alt="Truyện 4">
+                                <img src="manhua levi).jpg" alt="Truyện 5">
+                                <img src="images (2).jpg" alt="Truyện 6">
+                                <img src="image_233636.webp" alt="Truyện 7">
+                                <img src="images (4).jpg" alt="Truyện 8">
+                                <img src="d0b34f30-d37d-49b1-b97d-010f5a9f15d2.jpg" alt="Truyện 9">
+                            </div>
+                            <button class="scroll-btn next" onclick="scrollGallery(this, 1)">❯</button>
+                        </div>
+                        <button class="back-home-btn" onclick="openTabById('tab-home')">← Quay lại Trang chủ</button>
+                    </div>
+                </div>
+
+                <!-- TAB 3: CHƠI GAME -->
+                <div id="tab-game" class="tab-panel">
+                    <div class="section">
+                        <h2>💻 Góc Chơi Game</h2>
+                        <div class="hobby-intro">
+                            Những tựa game mình hay cày nhất: từ chiến thuật leo rank đến các game phiêu lưu có cốt truyện mở và đồ họa đỉnh và kể cả tựa game nông trại chill chill nựa.
+                        </div>
+                        <div class="gallery-wrapper">
+                            <button class="scroll-btn prev" onclick="scrollGallery(this, -1)">❮</button>
+                            <div class="gallery">
+                                <img src="images (1).jpg" alt="Game 1">
+                                <img src="images (16).jpg" alt="Game 2">
+                                <img src="images (10).jpg" alt="Game 3">
+                                <img src="images (9).jpg" alt="Game 4">
+                                <img src="images (8).jpg" alt="Game 5">
+                                <img src="images (7).jpg" alt="Game 6">
+                            </div>
+                            <button class="scroll-btn next" onclick="scrollGallery(this, 1)">❯</button>
+                        </div>
+                        <button class="back-home-btn" onclick="openTabById('tab-home')">← Quay lại Trang chủ</button>
+                    </div>
+                </div>
+
+                <!-- TAB 4: VẼ -->
+                <div id="tab-ve" class="tab-panel">
+                    <div class="section">
+                        <h2>🎨 Góc Tranh Vẽ</h2>
+                        <div class="hobby-intro">
+                            Nơi lưu giữ những nét nguệch ngoặc của mình những lúc rảnh rỗi.
+                        </div>
+                        <div class="gallery-wrapper">
+                            <button class="scroll-btn prev" onclick="scrollGallery(this, -1)">❮</button>
+                            <div class="gallery">
+                                <img src="4fc19b1e-7e9e-4bdc-9985-20c2a0bbd9f8.jpg" alt="Tranh 1">
+                                <img src="db8e4454-705e-4ada-9a5e-fd43af499c72.jpg" alt="Tranh 2">
+                                <img src="db85cead-4d4d-4bbc-b5f0-70dbe13308de.jpg" alt="Tranh 3">
+                            </div>
+                            <button class="scroll-btn next" onclick="scrollGallery(this, 1)">❯</button>
+                        </div>
+                        <button class="back-home-btn" onclick="openTabById('tab-home')">← Quay lại Trang chủ</button>
+                    </div>
+                </div>
+
+                <!-- TAB 5: XEM PHIM -->
+                <div id="tab-phim" class="tab-panel">
+                    <div class="section">
+                        <h2>🍿 Góc Xem Phim</h2>
+                        <div class="hobby-intro">
+                            Những bộ phim khoa học viễn tưởng, hành động võ thuật, tu tiên hoạt hình 3d để lại nhiều ấn tượng nhất với mình.
+                        </div>
+                        <div class="gallery-wrapper">
+                            <button class="scroll-btn prev" onclick="scrollGallery(this, -1)">❮</button>
+                            <div class="gallery">
+                                <img src="inter.jpg" alt="Phim 1">
+                                <img src="thuongnguyendo.jpg" alt="Phim 2">
+                                <img src="images (17).jpg" alt="Phim 3">                               
+                                <img src="images (13).jpg" alt="Phim 3">
+                                <img src="images (14).jpg" alt="Phim 4">
+                                <img src="images (15).jpg" alt="Phim 5">
+                            </div>
+                            <button class="scroll-btn next" onclick="scrollGallery(this, 1)">❯</button>
+                        </div>
+                        <button class="back-home-btn" onclick="openTabById('tab-home')">← Quay lại Trang chủ</button>
+                    </div>
+                </div>
+
+                <!-- TAB 6: ÂM NHẠC & KHÁC -->
+                <div id="tab-khac" class="tab-panel">
+                    <div class="section">
+                        <h2>🎧 Âm nhạc, Chụp ảnh & Trượt ván</h2>
+                        <div class="hobby-intro">
+                            chill :)
+                        </div>
+                        <div class="gallery-wrapper">
+                            <button class="scroll-btn prev" onclick="scrollGallery(this, -1)">❮</button>
+                            <div class="gallery">
+                                <img src="701119933_949353704592016_4129861510870825693_n.jpg" alt="Ảnh 1">
+                                <img src="music.jpg" alt="Ảnh 2">
+                                <img src="22422ff9-75e4-4782-9d44-d62898670435.jpg" alt="Ảnh 3">
+                                <img src="{8E1D471D-9F86-4562-9128-150C39E8C7F5}.png" alt="Ảnh 4">
+                                <img src="e27af49c-18f3-42da-ae5a-c8cecc07a251.jpg" alt="Ảnh 5">
+                            </div>
+                            <button class="scroll-btn next" onclick="scrollGallery(this, 1)">❯</button>
+                        </div>
+                        <button class="back-home-btn" onclick="openTabById('tab-home')">← Quay lại Trang chủ</button>
+                    </div>
+                </div>
+
+                <!-- TAB 7: LIÊN HỆ (MỚI THÊM) -->
+                <div id="tab-lienhe" class="tab-panel">
+                    <div class="section">
+                        <h2>📞 Liên hệ với mình</h2>
+                        <div class="hobby-intro">
+                            ib này :)
+                        </div>
+
+                        <!-- [SỬA THÔNG TIN LIÊN HỆ TẠI ĐÂY] -->
+                        <div class="contact-grid">
+                            <a href="mailto:emailcuaban@gmail.com" class="contact-card">
+                                <span class="contact-icon">📧</span>
+                                <div>
+                                    <div class="contact-label">Email</div>
+                                    <div class="contact-value">daolephuong1412@gmail.com</div>
+                                </div>
+                            </a>
+                            <a href="https://facebook.com" target="_blank" class="contact-card">
+                                <span class="contact-icon">📘</span>
+                                <div>
+                                    <div class="contact-label">Facebook</div>
+                                    <div class="contact-value">Nguyễn Trung</div>
+                                </div>
+                            </a>
+                            <a href="https://github.com" target="_blank" class="contact-card">
+                                <span class="contact-icon">💻</span>
+                                <div>
+                                    <div class="contact-label">GitHub</div>
+                                    <div class="contact-value">github.com/trung</div>
+                                </div>
+                            </a>
+                            <a href="tel:0123456789" class="contact-card">
+                                <span class="contact-icon">📱</span>
+                                <div>
+                                    <div class="contact-label">Số điện thoại / Zalo</div>
+                                    <div class="contact-value">0345 680 947</div>
+                                </div>
+                            </a>
+                        </div>
+
+                        <button class="back-home-btn" onclick="openTabById('tab-home')">← Quay lại Trang chủ</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHẦN LIÊN HỆ NHANH -->
+            <div class="footer">
+                <p>Kết nối với mình qua:</p>
+                <a href="mailto:emailcuaban@gmail.com">Email</a> |
+                <a href="https://facebook.com" target="_blank">Facebook</a> |
+                <a href="https://github.com" target="_blank">GitHub</a>
+            </div>
+        </div>
+
+        <!-- ================================================= -->
+        <!-- CỘT PHẢI: DANH SÁCH PHÁT (PLAYLIST QUEUE)         -->
+        <!-- ================================================= -->
+        <aside class="yt-card" id="yt-queue-card">
+            <div class="yt-queue-header">
+                <h3>🎵 Danh sách phát</h3>
+                <span>YouTube Music</span>
+            </div>
+            <ul class="yt-track-list" id="yt-track-list"></ul>
+        </aside>
+
+    </div>
+
+    <!-- HIỆU ỨNG TƠ NHỆN SPIDER-MAN + PLAYLIST + ĐỔI ẢNH BÌA -->
+    <canvas id="bg-canvas"></canvas>
+    <script>
+        /* ================================================= */
+        /* 1. ĐỔI ẢNH NỀN PHẦN ĐẦU TRANG (HEADER)            */
+        /* ================================================= */
+        function changeHeaderBg(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const header = document.getElementById('profile-header');
+                header.style.backgroundImage = `linear-gradient(135deg, rgba(153, 27, 27, 0.55), rgba(220, 38, 38, 0.45)), url('${e.target.result}')`;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /* ================================================= */
+        /* 2. MÔ PHỎNG PLAYLIST YOUTUBE MUSIC                */
+        /* ================================================= */
+        const playlist = [
+            { title: "Losing Interest", artist: "Shiloh Dynasty, VNI.", duration: 138 },
+            { title: "I'll Keep You Safe", artist: "Shiloh Dynasty, VNI.", duration: 152 },
+            { title: "Imagination", artist: "Shiloh Dynasty, VNI.", duration: 125 },
+            { title: "So Low", artist: "Shiloh Dynasty, VNI.", duration: 144 },
+            { title: "Again (Insomnia Mix)", artist: "Shiloh Dynasty, VNI.", duration: 131 },
+            { title: "Late Night Rain", artist: "Shiloh Dynasty, VNI.", duration: 160 }
+        ];
+
+        let currentTrack = 0;
+        let currentSeconds = 35;
+        let isPlaying = true;
+
+        const playerCard = document.getElementById('yt-player');
+        const queueCard = document.getElementById('yt-queue-card');
+        const currentSongEl = document.getElementById('yt-current-song');
+        const curTimeEl = document.getElementById('yt-cur-time');
+        const totTimeEl = document.getElementById('yt-tot-time');
+        const progressFill = document.getElementById('yt-progress-fill');
+        const playBtn = document.getElementById('yt-play-btn');
+        const statusText = document.getElementById('yt-status-text');
+        const trackListEl = document.getElementById('yt-track-list');
+
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        function renderPlaylist() {
+            trackListEl.innerHTML = '';
+            playlist.forEach((track, idx) => {
+                const li = document.createElement('li');
+                li.className = 'yt-track-item' + (idx === currentTrack ? ' active' : '');
+                li.onclick = () => selectTrack(idx);
+                li.innerHTML = `
+                    <div class="yt-track-left">
+                        <div class="yt-track-num">
+                            ${idx === currentTrack
+                                ? '<div class="eq-bars"><span></span><span></span><span></span></div>'
+                                : (idx + 1)}
+                        </div>
+                        <div class="yt-track-info">
+                            <div class="yt-track-name">${track.title}</div>
+                            <div class="yt-track-sub">${track.artist}</div>
+                        </div>
+                    </div>
+                    <div class="yt-track-dur">${formatTime(track.duration)}</div>
+                `;
+                trackListEl.appendChild(li);
+            });
+        }
+
+        function updatePlayerUI() {
+            const track = playlist[currentTrack];
+            currentSongEl.textContent = `${currentTrack + 1}. ${track.title}`;
+            curTimeEl.textContent = formatTime(currentSeconds);
+            totTimeEl.textContent = formatTime(track.duration);
+            progressFill.style.width = `${(currentSeconds / track.duration) * 100}%`;
+
+            playBtn.textContent = isPlaying ? '❚❚' : '▶';
+            statusText.textContent = isPlaying ? 'Đang phát' : 'Tạm dừng';
+            playerCard.classList.toggle('playing', isPlaying);
+            playerCard.classList.toggle('paused', !isPlaying);
+            queueCard.classList.toggle('paused', !isPlaying);
+        }
+
+        function selectTrack(index) {
+            currentTrack = index;
+            currentSeconds = 0;
+            isPlaying = true;
+            renderPlaylist();
+            updatePlayerUI();
+        }
+
+        function togglePlay() { isPlaying = !isPlaying; updatePlayerUI(); }
+        function nextTrack() { selectTrack((currentTrack + 1) % playlist.length); }
+        function prevTrack() { selectTrack((currentTrack - 1 + playlist.length) % playlist.length); }
+
+        function seekTrack(e) {
+            const bar = e.currentTarget;
+            const rect = bar.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            currentSeconds = Math.floor(ratio * playlist[currentTrack].duration);
+            updatePlayerUI();
+        }
+
+        setInterval(() => {
+            if (!isPlaying) return;
+            currentSeconds++;
+            if (currentSeconds >= playlist[currentTrack].duration) nextTrack();
+            else updatePlayerUI();
+        }, 1000);
+
+        renderPlaylist();
+        updatePlayerUI();
+
+        /* ================================================= */
+        /* 3. CHUYỂN TAB MỤC LỤC & LƯỚT ẢNH                  */
+        /* ================================================= */
+        function openTab(tabId, clickedBtn) {
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            if (clickedBtn) clickedBtn.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openTabById(tabId) {
+            const buttons = document.querySelectorAll('.nav-btn');
+            let targetBtn = null;
+            buttons.forEach(btn => {
+                if (btn.getAttribute('onclick').includes(tabId)) targetBtn = btn;
+            });
+            openTab(tabId, targetBtn);
+        }
+
+        function scrollGallery(button, direction) {
+            const gallery = button.parentElement.querySelector('.gallery');
+            gallery.scrollBy({ left: direction * 220, behavior: 'smooth' });
+        }
+
+        /* ================================================= */
+        /* 4. HIỆU ỨNG TƠ NHỆN SPIDER-MAN XUẤT HIỆN LIÊN TIẾP */
+        /* ================================================= */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let webs = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        function createSpiderWeb() {
+            // Bán kính ngẫu nhiên 55px - 100px (đường kính ~110px - 200px, cỡ trung bình quanh khung avatar 150px)
+            const radius = 55 + Math.random() * 45;
+            return {
+                x: radius + Math.random() * (canvas.width - radius * 2),
+                y: radius + Math.random() * (canvas.height - radius * 2),
+                radius: radius,
+                spokes: 7 + Math.floor(Math.random() * 4),  // 7 đến 10 nan tơ
+                rings: 4 + Math.floor(Math.random() * 3),   // 4 đến 6 vòng tơ
+                rotation: Math.random() * Math.PI * 2,
+                alpha: 0,
+                maxAlpha: 0.42 + Math.random() * 0.23,
+                scale: 0.25,
+                phase: 'in',      // 'in' (bung ra) -> 'hold' (giữ) -> 'out' (mờ dần)
+                holdTime: 70 + Math.random() * 70
+            };
+        }
+
+        // Tạo sẵn 4 tơ nhện lúc mới mở trang
+        for (let i = 0; i < 4; i++) {
+            const w = createSpiderWeb();
+            w.alpha = Math.random() * w.maxAlpha;
+            w.scale = 1;
+            w.phase = 'hold';
+            webs.push(w);
+        }
+
+        // Liên tiếp sinh thêm tơ nhện mới nối đuôi nhau
+        setInterval(() => {
+            if (webs.length < 9) {
+                webs.push(createSpiderWeb());
+            }
+        }, 900);
+
+        function drawWeb(w) {
+            ctx.save();
+            ctx.translate(w.x, w.y);
+            ctx.rotate(w.rotation);
+            ctx.scale(w.scale, w.scale);
+
+            ctx.strokeStyle = `rgba(255, 255, 255, ${w.alpha})`;
+            ctx.lineWidth = 1.3;
+            ctx.lineCap = 'round';
+            ctx.shadowColor = 'rgba(127, 29, 29, 0.6)'; /* Bóng đỏ đậm giúp tơ nổi rõ trên nền trắng */
+            ctx.shadowBlur = 4;
+
+            const angleStep = (Math.PI * 2) / w.spokes;
+
+            // Vẽ các đường nan tơ từ tâm tỏa ra
+            for (let i = 0; i < w.spokes; i++) {
+                const angle = i * angleStep;
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(Math.cos(angle) * w.radius, Math.sin(angle) * w.radius);
+                ctx.stroke();
+            }
+
+            // Vẽ các vòng tơ cong võng vào trong kiểu Spider-Man
+            for (let r = 1; r <= w.rings; r++) {
+                const ringRadius = (w.radius / w.rings) * r;
+                ctx.beginPath();
+                for (let i = 0; i < w.spokes; i++) {
+                    const a1 = i * angleStep;
+                    const a2 = (i + 1) * angleStep;
+                    const x1 = Math.cos(a1) * ringRadius;
+                    const y1 = Math.sin(a1) * ringRadius;
+                    const x2 = Math.cos(a2) * ringRadius;
+                    const y2 = Math.sin(a2) * ringRadius;
+
+                    const midAngle = (a1 + a2) / 2;
+                    const curveRadius = ringRadius * 0.84;
+                    const cx = Math.cos(midAngle) * curveRadius;
+                    const cy = Math.sin(midAngle) * curveRadius;
+
+                    if (i === 0) ctx.moveTo(x1, y1);
+                    ctx.quadraticCurveTo(cx, cy, x2, y2);
+                }
+                ctx.closePath();
+                ctx.stroke();
+            }
+
+            ctx.restore();
+        }
+
+        function animateWebs() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = webs.length - 1; i >= 0; i--) {
+                const w = webs[i];
+
+                if (w.phase === 'in') {
+                    w.alpha += 0.025;
+                    w.scale += (1 - w.scale) * 0.12;
+                    if (w.alpha >= w.maxAlpha) {
+                        w.alpha = w.maxAlpha;
+                        w.scale = 1;
+                        w.phase = 'hold';
+                    }
+                } else if (w.phase === 'hold') {
+                    w.holdTime--;
+                    if (w.holdTime <= 0) w.phase = 'out';
+                } else if (w.phase === 'out') {
+                    w.alpha -= 0.012;
+                    if (w.alpha <= 0) {
+                        webs.splice(i, 1);
+                        continue;
+                    }
+                }
+
+                drawWeb(w);
+            }
+
+            requestAnimationFrame(animateWebs);
+        }
+        animateWebs();
+    </script>
+
+</body>
+</html>
